@@ -7,7 +7,8 @@ def alignment_estimate(u, u_hat, metric):
     n = len(u)
     u_array = [np.array(list(u_i.values())) for u_i in u]
     u_nu = [metric.normalise(u_a) if len(u_a) > 1 else u_a for u_a in u_array]
-    u_m = [metric.m(u_a) for u_a in u_array]
+    # Magnitude of the centred utilities, matching UtilityFunction.m (u = m * nu + c)
+    u_m = [metric.m(u_a - metric.c(u_a)) if len(u_a) > 1 else metric.m(u_a) for u_a in u_array]
 
     u_hat_array = [np.array(list(u_hat_i.values())) for u_hat_i in u_hat]
     u_hat_nu = [metric.normalise(u_hat_a) if len(u_hat_a) > 1 else u_hat_a for u_hat_a in u_hat_array]
